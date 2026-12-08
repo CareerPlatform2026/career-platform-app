@@ -83,7 +83,7 @@ elif menu == "Student Registration":
         name=st.text_input("Full name")
         email=st.text_input("Email").strip().lower()
         password=st.text_input("Password", type="password")
-        degree=st.selectbox("Degree",["","B.Com","BBA","BCA","B.Sc","B.E","B.Tech","BA","B.Des","BFA","Other"])
+        degree=st.selectbox("Degree",["","B.Com","BBA","BCA","B.Sc","B.E","B.Tech","BA","B.Des","BFA","MBA","Other"])
         ok=st.form_submit_button("Create account")
     if ok:
         if not name.strip() or not email or not password: st.error("Fill name, email, and password.")
@@ -137,7 +137,7 @@ elif menu == "My Profile":
     st.title("My Profile")
     with st.form("profile"):
         name=st.text_input("Full name",s["name"])
-        opts=["","B.Com","BBA","BCA","B.Sc","B.E","B.Tech","BA","B.Des","BFA","Other"]
+        opts=["","B.Com","BBA","BCA","B.Sc","B.E","B.Tech","BA","B.Des","BFA","MBA","Other"]
         deg=s["degree"] if s["degree"] in opts else "Other"
         degree=st.selectbox("Degree",opts,index=opts.index(deg))
         skills=st.text_area("Skills (comma separated; blank is okay)",s["skills"] or "")
@@ -152,7 +152,7 @@ elif menu == "AI Career Prediction":
     st.title("🧭 Career Prediction & Skill Gap Analysis")
     st.write("Skills can be blank. This is rule-based guidance, not a trained AI model.")
     with st.form("career"):
-        opts=["","B.Com","BBA","BCA","B.Sc","B.E","B.Tech","BA","B.Des","BFA","Other","Any degree"]
+        opts=["","B.Com","BBA","BCA","B.Sc","B.E","B.Tech","BA","B.Des","BFA","MBA","Other","Any degree"]
         deg=s["degree"] if s["degree"] in opts else "Other"
         degree=st.selectbox("Your degree",opts,index=opts.index(deg))
         interests=st.text_input("Interests (optional)",s["interests"] or "",placeholder="business, data, design, people, coding")
